@@ -1,5 +1,6 @@
 example example
 
+```ts
 // This example greets players with an on-screen notification once Foundry
 // has finished its initial loading
 
@@ -71,3 +72,4 @@ Hooks.on("commanderReady", () => {
         }
     }, true);
 });
+```
