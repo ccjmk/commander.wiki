@@ -21,7 +21,7 @@ Receives a Command to register; the command is only registered if it passes inte
 ```ts
 interface Command {
   name: string; // must be lowercase
-  namespace: string; // unused for now but mandatory
+  namespace: string; // must be lowercase; unused for now but mandatory
   description?: string;
   schema: string; // must start with name, followed by argument names prefixed with '$'
   args: Argument[];
@@ -54,7 +54,7 @@ Receives a string and tries to match it to a role from `CONST.USER_ROLES`. If it
 ```js
 // while defining a new command..
 api.register({
-  name: "myCommand",
+  name: "mycommand",
   allow: helpers.hasRole('TRUSTED'), // this command can be invoked by a user with role TRUSTED or more
   ...
 })
@@ -66,7 +66,7 @@ Receives a list of permission strings, and tries to match them to a permission f
 ```js
 // while defining a new command..
 api.register({
-  name: "myCommand",
+  name: "mycommand",
   allow: helpers.hasPermissions('ACTOR_CREATE', 'ITEM_CREATE'), // this command can be invoked by a user with both the ACTOR_CREATE and ITEM_CREATE permissions
   ...
 })
