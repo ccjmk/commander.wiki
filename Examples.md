@@ -13,7 +13,7 @@ Shows a notification with the boolean argument the user inputs
 ```js
 const booleanArgCommand = {
   name: 'bool',
-  namespace: 'myCommands',
+  namespace: 'mynamespace',
   schema: 'bool $bool',
   args: [
     { name: 'bool', type: 'boolean' },
@@ -30,7 +30,7 @@ Shows a notification with the number the user inputs
 ```js
 const numberArgCommand = {
   name: 'number',
-  namespace: 'myCommands',
+  namespace: 'mynamespace',
   schema: 'number $num',
   args: [
     { name: 'num', type: 'number' },
@@ -47,7 +47,7 @@ Shows a notification with the text the user inputs
 ```js
 const stringArgCommand = {
   name: 'str',
-  namespace: 'myCommands',
+  namespace: 'mynamespace',
   schema: 'str $text',
   args: [
     { name: 'text', type: 'string' },
@@ -64,7 +64,7 @@ Shows a notification with the string content of whatever is after the command na
 ```js
 const rawArgCommand = {
   name: 'raw',
-  namespace: 'myCommands',
+  namespace: 'mynamespace',
   schema: 'raw $value',
   args: [
     { name: 'value', type: 'raw' },
@@ -81,7 +81,7 @@ Shows a notification with the sum of two numbers
 ```js
 const sumCommand = {
     name: "sum",
-    namespace: "myCommands",
+    namespace: "mynamespace",
     schema: "sum $a $b", // this is what you write to use this command, replacing $a and $b for numbers
     args: [
         { name: "a", type: "number" },
@@ -98,9 +98,9 @@ Log on the console the user input (except for the command), but only available f
 
 ```js
 const logInputCommand = {
-    name: "logInput",
-    namespace: "myCommands",
-    schema: "logInput $text $args", // remember RAW arguments last.
+    name: "loginput",
+    namespace: "mynamespace",
+    schema: "loginput $text $args", // remember RAW arguments last.
     args: [
         { name: "text", type: "string" },
         { name: "args", type: "raw" },
@@ -119,7 +119,7 @@ Shows a notification with the token name, but only appears if you have a token s
 ```js
 const logInputCommand = {
     name: "token",
-    namespace: "myCommands",
+    namespace: "mynamespace",
     schema: "token",
     args: [],
     allow: () => game.canvas.tokens.controlled.length,
@@ -135,7 +135,7 @@ Asks for a player name, then a level 1-20, then anything, and a boolean at the e
 ```js
 const suggestionsCommand = {
   name: 'sug',
-  namespace: 'myCommands',
+  namespace: 'mynamespace',
   schema: 'sug $player $level $stuff $bool',
   args: [
     { 
