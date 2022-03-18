@@ -93,6 +93,21 @@ Currently the module doesn't provide yet a way to persist the registered Command
 
 * Next best would be hooking on `CommanderReady` on a [world script](https://foundryvtt.wiki/en/basics/world-scripts), that would execute itself on each reload.
 
+```js
+// Example world script
+
+console.info("Running world script");
+Hooks.on("commanderReady", () => {
+    let { api, helpers } = game.modules.get('commander');
+
+    const newCommand = {...} // fill in the command data here - the command name doesn't match an existing command
+    api.register(newCommand );
+
+    const existingCommand = {...} // fill in the command data here - the command name matches an existing command
+    api.register(existingCommand, true); // without this flag, this register will throw an exception
+});
+```
+
 * Alternatively, if you have a system/module that provides Commands, you can follow the world-script advice and hook to `CommanderReady`.
 
 ## Examples
