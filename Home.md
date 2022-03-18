@@ -1,8 +1,6 @@
-# Welcome to the Commander wiki!
-
 This wiki is intended for anyone looking for information how to create new Commander commands, persisting them so they don't banish after closing Foundry, and maybe contributing to Commander itself!
 
-[[Arbitrary Link Text|World Script Example]]
+You can find examples of commands for reference [[HERE|Examples]].
 
 ## API & Helpers
 
