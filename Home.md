@@ -78,10 +78,22 @@ api.register({
 The tool provides the following hooks:
 
 ### commanderReady
->  Called when Commander has finished initialization. At this point, the keybinding is functional and the API is available. Receives the Commander instance ready to be used.
+>  Called when Commander has finished initialization. At this point, the keybinding is functional and the API is available. Receives the Commander instance ready to be used. This hook will be called on `ready`.
 
 ### commanderExecute
  > Called when Commander has been asked to run a command, either via the provided widget or directly via the API. Receives the execution string requested to be executed.
+
+## Persisting Commands
+
+Currently the module doesn't provide yet a way to persist the registered Commands long-term (It's the reason the api doesn't provide any `unregister` too, as Commands will disappear on reload), therefore you will need to `register` your Commands on every session. Alternatives are:
+
+* Commands that come bundled with Commander are registered on `setup`, _**before calling the `CommanderReady` hook**_, so if you intend on overwriting any of the bundled Commands, you can do so safely on that hook by using the replace flag on `register`.
+
+* The simplest way would be adding all your Commands on a single macro you run once every game (though it's a rather lame solution, you can do better!)
+
+* Next best would be hooking on `CommanderReady` on a [world script](https://foundryvtt.wiki/en/basics/world-scripts), that would execute itself on each reload.
+
+* Alternatively, if you have a system/module that provides Commands, you can follow the world-script advice and hook to `CommanderReady`.
 
 ## Examples
 
